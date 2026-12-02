@@ -1,6 +1,6 @@
 """
 seed.py - Database Initializer & Knowledge Base Vectorizer for IronMate
-Seeds 30 realistic fitness & gym products across 5 categories, creates default demo user,
+Seeds 30 realistic fitness & gym products across 7 categories
 and generates vector embeddings for products and store FAQs into KnowledgeChunk records.
 
 Zero-cost architecture: Embeddings stored directly in SQLite without vector database subscription fees.
@@ -418,28 +418,12 @@ def load_products_data() -> List[Dict[str, Any]]:
 def seed_database() -> None:
     """
     Seeds the SQLite database with:
-    1. Default demo user: demo@ironmate.com / demo1234
-    2. 30 fitness products across 5 categories
-    3. Vector embeddings for products & store FAQs in knowledge_chunks
+    1. 30 fitness products across 7 categories
+    2. Vector embeddings for products & store FAQs in knowledge_chunks
     """
     logger.info("Starting IronMate database initialization and seeding...")
 
-    # 1. Create Default Demo Account if not exists
-    demo_email = "demo@ironmate.com"
-    demo_user = User.query.filter_by(email=demo_email).first()
-    if not demo_user:
-        demo_user = User(
-            name="IronMate Demo Athlete",
-            email=demo_email
-        )
-        demo_user.set_password("demo1234")
-        db.session.add(demo_user)
-        db.session.commit()
-        logger.info(f"Created demo account: {demo_email} (password: demo1234)")
-    else:
-        logger.info(f"Demo account already exists: {demo_email}")
-
-    # 2. Seed Products
+    # 1. Seed Products
     existing_product_count = Product.query.count()
     if existing_product_count == 0:
         products_data = load_products_data()

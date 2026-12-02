@@ -557,7 +557,7 @@ async function handleAddToCart(productId, event) {
 
   // If not logged in, prompt user with Auth Modal
   if (!state.token) {
-    showToast('Please sign in or use 1-Click Demo Login to manage your cart.', 'error');
+    showToast('Please sign in or create an account to manage your cart.', 'error');
     openAuthModal();
     return;
   }
@@ -831,7 +831,7 @@ function openProductModal(productId) {
 }
 
 // =============================================================================
-// 10. AUTHENTICATION (SIGNIN, SIGNUP & 1-CLICK DEMO LOGIN)
+// 10. AUTHENTICATION (SIGNIN & SIGNUP)
 // =============================================================================
 function updateAuthUI() {
   const label = document.getElementById('accountBtnLabel');
@@ -884,11 +884,6 @@ async function handleSignup(name, email, password) {
   } else {
     errorEl.textContent = res.data.message || 'Registration failed.';
   }
-}
-
-/** 1-Click Demo Login button for College Viva */
-async function demoLoginAuto() {
-  await handleLogin('demo@ironmate.com', 'demo1234');
 }
 
 function handleLogout() {
@@ -1116,7 +1111,7 @@ async function loadCartAdvisorContent(userMessage = '') {
       <div style="text-align:center; padding:30px 10px;">
         <p style="font-weight:700;">Please Sign In to Access Cart Advisor</p>
         <p style="font-size:0.85rem; color:#6B7280; margin-top:6px;">The AI reads your actual shopping cart to recommend matching lifting accessories.</p>
-        <button class="btn btn-primary btn-sm btn-pill" style="margin-top:14px;" onclick="demoLoginAuto()">1-Click Demo Login</button>
+        <button class="btn btn-primary btn-sm btn-pill" style="margin-top:14px;" onclick="openAuthModal()">Sign In / Create Account</button>
       </div>`;
     return;
   }
@@ -1445,8 +1440,6 @@ function setupEventListeners() {
       handleSignup(nameEl.value, emailEl.value, passEl.value);
     }
   });
-
-  safeAddListener('quickDemoLoginBtn', 'click', demoLoginAuto);
 
   // Receipt Modal Continue
   safeAddListener('receiptContinueBtn', 'click', () => {

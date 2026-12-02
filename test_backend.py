@@ -27,17 +27,50 @@ class IronMateBackendTestCase(unittest.TestCase):
         self.assertGreaterEqual(data["database"]["products_count"], 30)
         print("✓ Health check passed")
 
-    def test_02_demo_login(self):
-        """Test POST /api/auth/login with demo account"""
+    def _get_or_create_test_user_token(self, email="testathlete@ironmate.com", password="TestPassword123!", name="Test Athlete"):
+        """Helper to sign up (if needed) and log in a standard user, returning (token, user)."""
+        existing = User.query.filter_by(email=email).first()
+        if not existing:
+            signup_res = self.client.post('/api/auth/signup', json={
+                "name": name,
+                "email": email,
+                "password": password
+            })
+            self.assertEqual(signup_res.status_code, 201)
+            existing = User.query.filter_by(email=email).first()
+
+        login_res = self.client.post('/api/auth/login', json={
+            "email": email,
+            "password": password
+        })
+        self.assertEqual(login_res.status_code, 200)
+        return login_res.get_json()["token"], existing
+
+    def test_02_signup_and_login_flow(self):
+        """Test standard POST /api/auth/signup and POST /api/auth/login"""
+        email = "logincheck@ironmate.com"
+        password = "StrongPassword123!"
+        existing = User.query.filter_by(email=email).first()
+        if existing:
+            db.session.delete(existing)
+            db.session.commit()
+
+        signup_res = self.client.post('/api/auth/signup', json={
+            "name": "Jordan Fit",
+            "email": email,
+            "password": password
+        })
+        self.assertEqual(signup_res.status_code, 201)
+
         res = self.client.post('/api/auth/login', json={
-            "email": "demo@ironmate.com",
-            "password": "demo1234"
+            "email": email,
+            "password": password
         })
         self.assertEqual(res.status_code, 200)
         data = res.get_json()
         self.assertIn("token", data)
-        self.assertEqual(data["user"]["email"], "demo@ironmate.com")
-        print("✓ Demo login passed")
+        self.assertEqual(data["user"]["email"], email)
+        print("✓ Standard signup and login passed")
 
     def test_03_signup_and_me(self):
         """Test POST /api/auth/signup and GET /api/auth/me"""
@@ -102,16 +135,11 @@ class IronMateBackendTestCase(unittest.TestCase):
 
     def test_05_cart_and_checkout_flow(self):
         """Test complete cart CRUD and checkout stock decrement flow"""
-        # Login demo user
-        login_res = self.client.post('/api/auth/login', json={
-            "email": "demo@ironmate.com",
-            "password": "demo1234"
-        })
-        token = login_res.get_json()["token"]
+        # Sign up / Login standard user
+        token, user = self._get_or_create_test_user_token()
         headers = {"Authorization": f"Bearer {token}"}
 
         # Clear existing cart for clean test
-        user = User.query.filter_by(email="demo@ironmate.com").first()
         CartItem.query.filter_by(user_id=user.id).delete()
         db.session.commit()
 
@@ -234,11 +262,7 @@ class IronMateBackendTestCase(unittest.TestCase):
 
     def test_08_cart_aware_chat(self):
         """Test POST /api/chat/cart-aware endpoint"""
-        login_res = self.client.post('/api/auth/login', json={
-            "email": "demo@ironmate.com",
-            "password": "demo1234"
-        })
-        token = login_res.get_json()["token"]
+        token, _ = self._get_or_create_test_user_token()
         headers = {"Authorization": f"Bearer {token}"}
 
         # Add dumbbell to cart

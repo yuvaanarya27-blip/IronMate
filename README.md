@@ -51,17 +51,11 @@ python test_backend.py
 
 ---
 
-## 🔑 Demo Account
-- **Email:** `demo@ironmate.com`
-- **Password:** `demo1234`
-
----
-
 ## 📡 REST API Reference
 
 ### 🔐 1. Authentication
 - `POST /api/auth/signup`: Body: `{ "name": "...", "email": "...", "password": "..." }`
-- `POST /api/auth/login`: Body: `{ "email": "demo@ironmate.com", "password": "demo1234" }`
+- `POST /api/auth/login`: Body: `{ "email": "...", "password": "..." }`
 - `GET /api/auth/me`: Header: `Authorization: Bearer <token>`
 
 ### 🏋️ 2. Product Catalog

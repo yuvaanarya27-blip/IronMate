@@ -77,8 +77,8 @@
               <div class="user-dropdown-header">
                 <div class="dropdown-avatar" id="userAvatarLetter">U</div>
                 <div class="dropdown-user-info">
-                  <div class="dropdown-name" id="dropdownUserName">Demo Athlete</div>
-                  <div class="dropdown-email" id="dropdownUserEmail">demo@ironmate.com</div>
+                  <div class="dropdown-name" id="dropdownUserName">Athlete</div>
+                  <div class="dropdown-email" id="dropdownUserEmail">athlete@example.com</div>
                 </div>
               </div>
               <div class="user-dropdown-divider"></div>
@@ -644,7 +644,6 @@
           <li><a href="javascript:void(0)" onclick="switchAiTab('finder')">Personalised Equipment Finder</a></li>
           <li><a href="javascript:void(0)" onclick="switchAiTab('chat')">Store RAG Chatbot</a></li>
           <li><a href="javascript:void(0)" onclick="switchAiTab('cart')">Cart-Aware Advisor</a></li>
-          <li><a href="javascript:void(0)" onclick="demoLoginAuto()">1-Click Demo Login</a></li>
         </ul>
       </div>
     </div>
@@ -707,7 +706,7 @@
   </div>
 
   <!-- =========================================================================
-       AUTH MODAL (LOGIN / SIGNUP + 1-CLICK DEMO LOGIN)
+       AUTH MODAL (LOGIN / SIGNUP)
        ========================================================================= -->
   <div class="modal-backdrop" id="authModalBackdrop">
     <div class="modal-card auth-modal-card">
@@ -716,17 +715,6 @@
       <div class="auth-header">
         <h3 class="auth-title">Welcome to IronMate</h3>
         <p class="auth-subtitle">Log in to view order history and personalized gear sync.</p>
-      </div>
-
-      <!-- Quick 1-Click Demo Login Banner (Highlight for College Viva) -->
-      <div class="demo-login-box">
-        <div class="demo-login-info">
-          <strong>⚡ Quick Viva Demo:</strong>
-          <span>Instant testing with pre-seeded demo athlete account</span>
-        </div>
-        <button class="btn btn-primary btn-sm btn-pill" id="quickDemoLoginBtn">
-          1-Click Demo Login
-        </button>
       </div>
 
       <!-- Auth Tabs -->
@@ -739,7 +727,7 @@
       <form class="auth-form" id="loginForm">
         <div class="form-group">
           <label>Email Address</label>
-          <input type="email" id="loginEmail" placeholder="e.g. demo@ironmate.com" required>
+          <input type="email" id="loginEmail" placeholder="e.g. alex@example.com" required>
         </div>
         <div class="form-group">
           <label>Password</label>
